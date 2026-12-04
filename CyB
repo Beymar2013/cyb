@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Chiquistriquis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierno y juguetón, una carta de amor con chispa
+   IDEA: un sobre/carta que se abre, con un reloj de amor que no se detiene
+   PICTURE: corazón grande latiendo con el contador en vivo
+   COLOUR and TYPE: rojo frambuesa dominante, rosa suave de apoyo, dorado de acento; Fraunces + Nunito
+   LAYOUT: una columna centrada, como una carta; bandas a todo el ancho */
+:root{color-scheme:light dark;--bg:light-dark(#faf5f2,#2a2124);--ink:light-dark(#4a3237,#f5e9ea);--red:light-dark(#a95f6b,#e3aab2);--rose:light-dark(#f2e2df,#3a2c30);--gold:#c9a27a;--soft:light-dark(#8a6a70,#d9bfc3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:720px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--rose);color:var(--ink);text-align:center;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,8vw,58px)}
+.hero h1 em{font-style:italic;font-weight:500;display:block;font-size:.6em;color:var(--soft);margin-bottom:6px}
+.heart{width:min(240px,60vw);margin:18px auto 6px;display:block;animation:beat 1.4s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(120,70,80,.18))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.08)}30%{transform:scale(.98)}45%{transform:scale(1.05)}}
+.since{color:var(--soft);margin:4px 0 0}
+.floaty{position:absolute;color:rgba(169,95,107,.18);font-size:28px;animation:up 9s linear infinite}
+@keyframes up{from{transform:translateY(120%)}to{transform:translateY(-900%)}}
+</style>
+<header class="band hero">
+  <span class="floaty" style="left:8%;bottom:0">♥</span>
+  <span class="floaty" style="left:85%;bottom:0;animation-delay:3s">♥</span>
+  <span class="floaty" style="left:60%;bottom:0;animation-delay:6s;font-size:18px">♥</span>
+  <div class="wrap">
+    <h1><em>¡Feliz aniversario,</em>Chiquistriquis!</h1>
+    <svg class="heart" viewBox="0 0 200 180" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddb0b6"/><stop offset="1" stop-color="#b9737f"/></linearGradient></defs>
+      <path d="M100 170 C 30 120 0 85 0 50 C 0 20 25 0 52 0 C 75 0 92 14 100 32 C 108 14 125 0 148 0 C 175 0 200 20 200 50 C 200 85 170 120 100 170Z" fill="url(#g)"/>
+      <path d="M40 30 C 28 36 22 48 24 60" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+      <text x="100" y="92" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="40" font-weight="600" fill="#ffffff">C y B</text>
+    </svg>
+    <p class="since">Juntos desde el 4 de agosto de 2024</p>
+  </div>
+</header>
+
+<style>
+.clock{text-align:center}
+.clock h2{font-size:clamp(26px,5vw,34px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cell{background:var(--rose);border-radius:18px;padding:16px 8px}
+.num{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,8vw,52px);font-weight:600;color:var(--red);line-height:1;font-variant-numeric:tabular-nums}
+.lab{font-size:14px;color:var(--soft);font-weight:700}
+.total{margin-top:18px;color:var(--soft)}
+.total b{color:var(--ink)}
+</style>
+<section class="band clock">
+  <div class="wrap">
+    <h2>Llevamos juntos…</h2>
+    <div class="grid" id="grid">
+      <div class="cell"><div class="num" id="y">2</div><div class="lab">años</div></div>
+      <div class="cell"><div class="num" id="m">4</div><div class="lab">meses</div></div>
+      <div class="cell"><div class="num" id="d">0</div><div class="lab">días</div></div>
+      <div class="cell"><div class="num" id="h">0</div><div class="lab">horas</div></div>
+      <div class="cell"><div class="num" id="mi">0</div><div class="lab">minutos</div></div>
+      <div class="cell"><div class="num" id="s">0</div><div class="lab">segundos</div></div>
+    </div>
+    <p class="total" id="total">Eso son <b>852 días</b> aguantándome con amor.</p>
+  </div>
+</section>
+
+<style>
+.letter{background:var(--rose)}
+.paper{background:light-dark(#fffdfb,#33272a);border-radius:22px;padding:clamp(22px,5vw,40px);box-shadow:0 14px 40px rgba(120,80,90,.10)}
+.paper h2{font-size:clamp(28px,5vw,36px);color:var(--red);margin-bottom:14px}
+.paper p{margin:0 0 14px}
+.sign{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:var(--red);text-align:right;margin:0}
+</style>
+<section class="band letter">
+  <div class="wrap paper">
+    <h2>Mi Chiquistriquis:</h2>
+    <p>Hace 2 años y 4 meses empezó la mejor aventura de mi vida, y todavía no me acostumbro a la suerte que tengo de tenerte. Contigo los días normales se vuelven bonitos, los días malos se hacen más cortitos y los buenos… esos simplemente son perfectos.</p>
+    <p>Gracias por tu paciencia, tus abrazos, tus risas y por aguantarme incluso cuando tengo hambre y me pongo insoportable (sí, ya sé). Eres mi lugar seguro, mi compañero de locuras y mi persona favorita en todo el mundo.</p>
+    <p>No sé cuántos días exactos llevamos sin mirar este contador, pero sí sé que quiero muchísimos más.</p>
+    <p class="sign">Con todo mi amor, para ti ♥</p>
+  </div>
+</section>
+
+<style>
+.coupons h2{font-size:clamp(26px,5vw,34px);text-align:center;margin-bottom:6px}
+.coupons .sub{text-align:center;color:var(--soft);margin:0 0 20px}
+.vales{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.vale{border:2px dashed var(--gold);border-radius:16px;padding:16px;background:light-dark(#fffcf8,#30252a);font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px}
+.vale:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vale b{display:block;color:var(--red);font-size:18px}
+.vale small{color:var(--soft);font-size:14px}
+.vale.used{opacity:.55;text-decoration:line-through}
+</style>
+<section class="band coupons">
+  <div class="wrap">
+    <h2>Vales de amor canjeables</h2>
+    <p class="sub">Toca uno para canjearlo. Válidos de por vida, sin letra chiquita.</p>
+    <div class="vales" id="vales"></div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--rose);color:var(--ink);text-align:center}
+.foot p{margin:0;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,4vw,30px)}
+.foot small{display:block;margin-top:8px;opacity:.85;font-family:Nunito,sans-serif;font-size:15px}
+</style>
+<footer class="band foot">
+  <p>Por muchos años más juntos ♥</p>
+  <small>4 de agosto de 2024 — para siempre</small>
+</footer>
+
+<script>
+{
+  const start = new Date(2024, 7, 4, 0, 0, 0);
+  const $ = id => document.getElementById(id);
+  const tick = () => {
+    const now = new Date();
+    let y = now.getFullYear() - start.getFullYear();
+    let m = now.getMonth() - start.getMonth();
+    let d = now.getDate() - start.getDate();
+    if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+    if (m < 0) { y--; m += 12; }
+    $('y').textContent = y; $('m').textContent = m; $('d').textContent = d;
+    $('h').textContent = now.getHours(); $('mi').textContent = now.getMinutes(); $('s').textContent = now.getSeconds();
+    const days = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - start) / 86400000);
+    $('total').innerHTML = 'Eso son <b>' + days.toLocaleString('es') + ' días</b> aguantándome con amor.';
+  };
+  tick(); setInterval(tick, 1000);
+
+  const vales = [
+    ['Un abrazo de 5 minutos', 'Sin soltar, sin excusas.'],
+    ['Una cita sorpresa', 'Yo planeo todo, tú solo te arreglas.'],
+    ['Ganas una discusión', 'Úsalo con sabiduría, es único.'],
+    ['Maratón de pelis', 'Tú eliges, yo pongo las palomitas.'],
+    ['Un masajito', 'Espalda, pies o cabeza: tú decides.'],
+    ['Comida favorita', 'Te la cocino o te la invito.']
+  ];
+  let used = [];
+  try { used = JSON.parse(localStorage.getItem('vales') || '[]'); } catch (e) {}
+  const render = () => {
+    $('vales').innerHTML = vales.map((v, i) =>
+      '<button class="vale' + (used.includes(i) ? ' used' : '') + '" data-i="' + i + '"><b>' + v[0] + '</b><small>' + (used.includes(i) ? '¡Canjeado! ♥' : v[1]) + '</small></button>'
+    ).join('');
+  };
+  render();
+  $('vales').addEventListener('click', e => {
+    const b = e.target.closest('.vale'); if (!b) return;
+    const i = +b.dataset.i;
+    used = used.includes(i) ? used.filter(x => x !== i) : used.concat(i);
+    try { localStorage.setItem('vales', JSON.stringify(used)); } catch (e) {}
+    render();
+  });
+}
+</script>
+</body>
+</html>
